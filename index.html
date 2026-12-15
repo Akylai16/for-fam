@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Секретный сайт (НЕ ОТКРЫВАТЬ) 🚨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #ffd6e0 100%);
+      overflow: hidden;
+      padding: 20px;
+      transition: background 0.5s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 32px 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #2b2d42;
+      font-size: 22px;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #5c607a;
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .role-btn {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 18px;
+      padding: 16px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #2b2d42;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .role-btn:hover {
+      transform: translateY(-2px);
+      border-color: #ff4d6d;
+      background: #fff0f3;
+    }
+
+    .red-button-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0 10px;
+      min-height: 170px;
+    }
+
+    .big-red-btn {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 30% 30%, #ff5c77, #d90429 70%, #9b001d 100%);
+      color: white;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 0 #780016, 0 20px 30px rgba(217, 4, 41, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      padding: 14px;
+      line-height: 1.25;
+      user-select: none;
+    }
+
+    .big-red-btn:active {
+      transform: translateY(8px);
+      box-shadow: 0 4px 0 #780016, 0 10px 15px rgba(217, 4, 41, 0.35);
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-3deg); }
+      40% { transform: translateX(10px) rotate(3deg); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+
+    .message-box {
+      background: #fff0f3;
+      border: 2px dashed #ff758f;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .message-box h3 {
+      color: #c9184a;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .message-box p {
+      color: #590d22;
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 15px rgba(201, 24, 74, 0.3);
+    }
+
+    .back-link {
+      background: none;
+      border: none;
+      color: #8d99ae;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="app"></div>
+
+  <script>
+    const familyData = {
+      mom: {
+        title: "Для самой лучшей Мамы 🌷",
+        warmMessage: "Мам, ты у нас самая красивая, заботливая и невероятная! Спасибо за всё, что ты для нас делаешь каждый день. Мы тебя очень сильно любим! 💖",
+        predictions: [
+          "В ближайшие дни тебя ждёт приятный сюрприз и повод улыбнуться без причины ✨",
+          "Скоро появится идеальный момент отдохнуть с чашечкой вкусного чая в тишине ☕",
+          "Удача на твоей стороне: всё задуманное на этой неделе сложится легко и красиво 🌸",
+          "Кто-то из близких очень гордится тобой прямо сейчас (подсказка: все мы!) 💕"
+        ]
+      },
+      dad: {
+        title: "Для самого крутого Папы 🏆",
+        warmMessage: "Пап, ты наша главная опора, защита и человек, который решит любой вопрос! Спасибо за поддержку и чувство юмора. Гордимся тобой! 💪🔥",
+        predictions: [
+          "На этой неделе тебя ждёт отличная новость и заслуженный повод собой гордиться 🚀",
+          "Впереди удачный день: всё пойдёт чётко по плану и без лишней суеты ⚡",
+          "Звёзды говорят, что скоро тебя ждёт вкусный ужин и отличный отдых 😎",
+          "Твоя суперсила — находить выход из любой ситуации — принесёт крутой результат 🌟"
+        ]
+      },
+      sister: {
+        title: "Для любимой Сестрёнки 🎀",
+        warmMessage: "Ты самая яркая, весёлая и классная сестрёнка! С тобой никогда не бывает скучно (даже когда мы спорим по пустякам). Люблю тебя! ✨🍓",
+        predictions: [
+          "Скоро тебя ждёт супер-настроение, крутая идея или приятная вкусняшка 🍫",
+          "На этой неделе у тебя всё получится с первого раза — даже не сомневайся 🌟",
+          "Готовься: скоро произойдёт что-то очень весёлое, о чём будешь вспоминать с улыбкой 🥳",
+          "Уровень твоей крутости сегодня зашкаливает на 1000% 💖"
+        ]
+      },
+      brother: {
+        title: "Для лучшего Братишки 🚀",
+        warmMessage: "Ты самый смелый, умный и прикольный братишка на свете! Расти большим, сильным и никогда не теряй своего любопытства. Обнимаю! 🦖⚡",
+        predictions: [
+          "На этой неделе тебя ждёт крутая победа или классное приключение 🏆",
+          "Скоро тебе повезёт в чём-то очень интересном — держи глаза открытыми 👀✨",
+          "Сегодня твой день: энергия на максимуме, всё будет получаться легко 🔥",
+          "Тебя скоро ждёт что-то очень вкусное или интересное — секрет пока не раскрываем 🤫🎁"
+        ]
+      }
+    };
+
+    const warnings = [
+      {
+        title: "Эй! Тут же написано: НЕ НАЖИМАТЬ! 🤨",
+        subtitle: "Серьёзно, не трогай красную кнопку. Закрывай сайт."
+      },
+      {
+        title: "Я же просил не нажимать!! 😤",
+        subtitle: "Ну хватит тыкать, у кнопки вообще-то сегодня выходной."
+      },
+      {
+        title: "Ты что, специально?! 😳",
+        subtitle: "Ещё раз нажмёшь — я обижусь и уйду в отпуск!"
+      },
+      {
+        title: "ПОСЛЕДНЕЕ ПРЕДУПРЕЖДЕНИЕ! 🚨",
+        subtitle: "Не смей нажимать 5-й раз, иначе система взорвётся..."
+      }
+    ];
+
+    let selectedRole = null;
+    let clickCount = 0;
+
+    function renderRoleSelect() {
+      clickCount = 0;
+      document.body.style.background = "linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #ffd6e0 100%)";
+      document.getElementById("app").innerHTML = `
+        <div style="font-size: 50px; margin-bottom: 10px;">🤫🔐</div>
+        <h1>Секретный семейный терминал</h1>
+        <p>Перед тем как зайти, выбери, кто именно открыл эту ссылку:</p>
+        <div class="role-grid">
+          <button class="role-btn" onclick="startTrap('mom')">🌷 Мама</button>
+          <button class="role-btn" onclick="startTrap('dad')">🏆 Папа</button>
+          <button class="role-btn" onclick="startTrap('sister')">🎀 Сестрёнка</button>
+          <button class="role-btn" onclick="startTrap('brother')">🚀 Братишка</button>
+        </div>
+      `;
+    }
+
+    function startTrap(role) {
+      selectedRole = role;
+      clickCount = 0;
+      renderButtonScreen("Внимание! Секретный режим ⚠️", "Ни при каких обстоятельствах не нажимай на эту кнопку:");
+    }
+
+    function renderButtonScreen(title, subtitle) {
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <h1 id="warn-title">${title}</h1>
+        <p id="warn-sub">${subtitle}</p>
+        <div class="red-button-wrap">
+          <button class="big-red-btn" id="red-btn" onclick="handleRedClick()">НЕ НАЖИМАТЬ</button>
+        </div>
+        <button class="back-link" onclick="renderRoleSelect()">← Выбрать другого члена семьи</button>
+      `;
+    }
+
+    function handleRedClick() {
+      clickCount++;
+      const btn = document.getElementById("red-btn");
+      const card = document.getElementById("app");
+
+      if (clickCount <= 4) {
+        const w = warnings[clickCount - 1];
+        document.getElementById("warn-title").textContent = w.title;
+        document.getElementById("warn-sub").textContent = w.subtitle;
+
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+
+        if (clickCount === 3) {
+          btn.style.transform = "translateX(28px) scale(0.95)";
+        } else if (clickCount === 4) {
+          btn.style.transform = "translateX(-28px) scale(1.08)";
+          btn.textContent = "СТОП!!";
+        } else {
+          btn.style.transform = "scale(1)";
+        }
+      } else {
+        explodeHearts();
+        showResult();
+      }
+    }
+
+    function getRandomPrediction(role) {
+      const list = familyData[role].predictions;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function showResult() {
+      const person = familyData[selectedRole];
+      document.body.style.background = "linear-gradient(135deg, #ffccd5 0%, #ffb3c1 50%, #ff8fa3 100%)";
+      document.getElementById("app").innerHTML = `
+        <div style="font-size: 54px; margin-bottom: 8px;">💥💖🎉</div>
+        <h1>${person.title}</h1>
+        <div class="message-box">
+          <h3>💌 Тёплое послание:</h3>
+          <p>${person.warmMessage}</p>
+        </div>
+        <div class="message-box" style="background: #fff8e7; border-color: #ffb703;">
+          <h3 style="color: #d97706;">🔮 Предсказание на сегодня:</h3>
+          <p id="pred-text" style="color: #78350f;">${getRandomPrediction(selectedRole)}</p>
+        </div>
+        <button class="action-btn" onclick="newPrediction()">✨ Ещё предсказание!</button>
+        <button class="back-link" onclick="renderRoleSelect()">← Передать телефон другому</button>
+      `;
+    }
+
+    function newPrediction() {
+      document.getElementById("pred-text").textContent = getRandomPrediction(selectedRole);
+      explodeHearts(15);
+    }
+
+    function explodeHearts(count = 40) {
+      const emojis = ["💖", "❤️", "✨", "🌸", "💕", "🎉"];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 1.8) + "s";
+        heart.style.fontSize = (Math.random() * 16 + 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+
+    renderRoleSelect();
+  </script>
+</body>
+</html>
